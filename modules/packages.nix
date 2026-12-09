@@ -7,6 +7,7 @@
     # From nixpkgs, not a cask. Its updater is disabled in system.nix.
     iterm2
 
+    gh
     spotify
     tmux
     vim
