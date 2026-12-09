@@ -8,5 +8,6 @@
     iterm2
 
     spotify
+    vim
   ];
 }
