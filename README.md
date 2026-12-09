@@ -3,12 +3,11 @@
 Personal macOS configuration for an Apple Silicon Mac, built with
 [nix-darwin](https://github.com/nix-darwin/nix-darwin) and
 [home-manager](https://github.com/nix-community/home-manager). The
-configuration is named `mac` and the user is `mattf`.
+configuration is named `mac`. It sets up the user who runs it.
 
 ## Read before running
 
-Applying this changes system files as root. Read the modules first. If you are
-not `mattf`, change `username` in `flake.nix`.
+Applying this changes system files as root. Read the modules first.
 
 - **It runs under `sudo`.** `darwin-rebuild switch` refuses to run as a normal
   user. It changes the system outside your home directory, including `/etc`
@@ -36,25 +35,29 @@ not `mattf`, change `username` in `flake.nix`.
 
 ## Bootstrap
 
-Install Nix first. Then, from the repo root:
+Install Nix first. Then, from the repo root, as the user you want set up:
 
 ```sh
-sudo nix run nix-darwin/master#darwin-rebuild -- switch --flake .#mac
+sudo nix run nix-darwin/master#darwin-rebuild -- switch --flake .#mac --impure
 ```
+
+`--impure` is required. It lets the flake read your username from the
+environment: `SUDO_USER` under `sudo`, otherwise `USER`. Without it the build
+stops with "Cannot tell which user to configure".
 
 If Nix reports that `nix-command` or `flakes` is disabled, add
 `--extra-experimental-features 'nix-command flakes'` right after `nix`.
 
 After the first switch, apply changes with the command below. It turns on
-flakes itself, so it needs no extra flag.
+flakes itself.
 
 ```sh
-sudo darwin-rebuild switch --flake .#mac
+sudo darwin-rebuild switch --flake .#mac --impure
 ```
 
 ## Layout
 
-- `flake.nix`: inputs, the username, and the `mac` configuration.
+- `flake.nix`: inputs, the username lookup, and the `mac` configuration.
 - `modules/system.nix`: system settings and the activation script.
 - `modules/packages.nix`: packages from nixpkgs.
 - `modules/homebrew.nix`: Homebrew itself and its casks.

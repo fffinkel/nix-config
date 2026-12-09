@@ -24,7 +24,20 @@
       ...
     }:
     let
-      username = "mattf";
+      # The user to configure is whoever runs the build. Reading the
+      # environment needs --impure. Under sudo, USER is root and SUDO_USER is
+      # the user who ran sudo.
+      envUser =
+        let
+          sudoUser = builtins.getEnv "SUDO_USER";
+        in
+        if sudoUser != "" then sudoUser else builtins.getEnv "USER";
+
+      username =
+        if envUser == "" || envUser == "root" then
+          throw "Cannot tell which user to configure. Add --impure, and run as yourself or through sudo, not in a root shell."
+        else
+          envUser;
     in
     {
       darwinConfigurations.mac = nix-darwin.lib.darwinSystem {
