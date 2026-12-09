@@ -25,6 +25,9 @@
       # permission on every rebuild. The cask is signed by the developer.
       "rectangle"
 
+      # nixpkgs' todoist-electron is Linux-only.
+      "todoist-app"
+
       # Not in nixpkgs. From a third-party tap. The full name makes Homebrew
       # trust this one cask, not the whole tap.
       "yoshimoriryu/tap/nudge-lamp"
