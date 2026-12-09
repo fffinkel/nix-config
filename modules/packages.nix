@@ -1,6 +1,6 @@
 { pkgs, ... }:
 {
-  # Claude Code and Spotify are unfree.
+  # Claude Code, Obsidian and Spotify are unfree.
   nixpkgs.config.allowUnfree = true;
 
   environment.systemPackages = with pkgs; [
@@ -9,6 +9,7 @@
 
     claude-code
     gh
+    obsidian
     spotify
     tmux
     vim
