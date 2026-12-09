@@ -8,6 +8,7 @@
     iterm2
 
     spotify
+    tmux
     vim
   ];
 }
