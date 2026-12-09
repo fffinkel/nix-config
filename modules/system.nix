@@ -3,15 +3,12 @@
   nixpkgs.hostPlatform = "aarch64-darwin";
 
   # Leave the Nix install alone: nix.conf, the daemon, and upgrades stay with
-  # whatever installed Nix.
+  # whatever installed Nix. Other nix.* options have no effect while this is
+  # off. Flakes are turned on per user in home.nix.
   nix.enable = false;
 
   system.primaryUser = username;
   users.users.${username}.home = "/Users/${username}";
-
-  nix.extraOptions = ''
-    experimental-features = nix-command flakes
-  '';
 
   # iTerm2 lives in the read-only Nix store, so its Sparkle updater cannot
   # replace it. Turn the update check off. Activation runs as root, so run

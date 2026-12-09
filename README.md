@@ -19,7 +19,9 @@ Applying this changes system files as root. Read the modules first.
   still need before you rename it.
 - **It does not manage Nix itself.** `nix.enable = false` in
   `modules/system.nix` leaves `/etc/nix/nix.conf`, the Nix daemon, and Nix
-  upgrades to whatever installed Nix.
+  upgrades to whatever installed Nix. To turn on flakes for your user,
+  home-manager writes `~/.config/nix/nix.conf`. If that file already exists
+  with other content, activation stops.
 - **Leave `homebrew.onActivation.cleanup` at `"none"`.** `"uninstall"` and
   `"zap"` remove every Homebrew formula and cask that is not listed in
   `modules/homebrew.nix`, and `"zap"` also deletes the files that belong to
