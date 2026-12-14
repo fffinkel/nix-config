@@ -9,6 +9,7 @@
 
     claude-code
     gh
+    go
     obsidian
     spotify
     tmux
